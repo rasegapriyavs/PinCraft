@@ -12,6 +12,18 @@ A small starting point for a personal app that prepares Pinterest Pins. Pinteres
 
 Use `pnpm build` to check the TypeScript code and produce an optimized production build in `dist/`.
 
+## Run the local backend
+
+The Express backend provides the Pinterest OAuth foundation and runs separately from the GitHub Pages frontend.
+
+1. Copy `server/.env.example` to `server/.env`.
+2. After Pinterest approves the app, replace only the placeholder values in `server/.env` with your Pinterest client ID and client secret. Keep this file private; it is ignored by Git.
+3. Start the backend with `pnpm dev:server`. It listens on `http://localhost:3000`.
+
+The registered redirect URI is `http://localhost:3000/auth/pinterest/callback`. Until the client ID and secret are configured, the OAuth routes return a safe configuration message and do not start an authorization exchange. The frontend remains usable on GitHub Pages without this local backend.
+
+Use `pnpm build:server` to type-check the backend.
+
 ## Project layout
 
 - `src/main.tsx` attaches React to the HTML page.

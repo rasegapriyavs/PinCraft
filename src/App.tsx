@@ -112,7 +112,10 @@ function App() {
 
           <div className="form-footer">
             <p><span className="status-dot" aria-hidden="true" />Pinterest publishing is coming soon.</p>
-            <button type="submit" disabled title="Pinterest publishing is coming soon">Post to Pinterest <span aria-hidden="true">↗</span></button>
+            <div className="pinterest-actions">
+              <a className="connect-button" href="http://localhost:3000/auth/pinterest">Connect Pinterest</a>
+              <button type="submit" disabled title="Pinterest publishing is coming soon">Post to Pinterest <span aria-hidden="true">↗</span></button>
+            </div>
           </div>
         </form>
       </section>
